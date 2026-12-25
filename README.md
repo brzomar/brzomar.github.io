@@ -19,6 +19,7 @@ Plus de 15 ans à construire des applications web sur toute la hauteur de la pil
 - Une seule page, en français, sans framework ni étape de build : tout tient dans `index.html` (CSS, JavaScript, police et photo intégrés).
 - Modes clair et sombre : le site suit le réglage du système, et le bouton de bascule mémorise le choix.
 - Accessible (WCAG 2.2 AA) et lisible sans JavaScript, de 320 px de large jusqu'au grand écran.
+- Bouton « Partager » (barre de navigation et section Contact) : QR code vers le site, envoi du lien via le partage natif du téléphone, et copie du lien.
 - `og-image.png` sert d'aperçu quand le lien est partagé sur LinkedIn ou ailleurs.
 - Hébergé sur GitHub Pages, depuis la branche `main`.
 
