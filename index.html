@@ -133,26 +133,19 @@ html { scrollbar-color: var(--line) var(--bg); }
   background: var(--glass); box-shadow: inset 0 1px 0 var(--glass-sheen);
   -webkit-backdrop-filter: saturate(180%) blur(16px); backdrop-filter: saturate(180%) blur(16px);
 }
-/* Projecteur : lampe en haut de l'onglet actif et cône de lumière (placé par le script) */
-.nav-links::before, .nav-links::after {
-  content: ""; position: absolute; top: 0; left: 0; width: var(--spot-w, 0); pointer-events: none; opacity: 0;
-  transform: translateX(var(--spot-x, 0)); transition: transform 420ms cubic-bezier(0.16, 1, 0.3, 1), width 420ms cubic-bezier(0.16, 1, 0.3, 1), opacity 200ms ease;
+/* Vague : ligne lumineuse au bas de la pilule, soulevée en arche sous l'onglet actif (dessinée par le script) */
+.nav-inner > nav { position: relative; }
+.nav-wave {
+  position: absolute; top: 0; left: 0; pointer-events: none; color: var(--link); opacity: 0; transition: opacity 240ms ease;
+  clip-path: inset(0 round 999px); filter: drop-shadow(0 0 3px color-mix(in srgb, var(--link) 80%, transparent));
 }
-.nav-links::before {
-  height: 100%; z-index: 0;
-  background: linear-gradient(to bottom, color-mix(in srgb, var(--link) 38%, transparent), transparent 90%);
-  clip-path: polygon(30% 0, 70% 0, 100% 100%, 0 100%);
-}
-.nav-links::after {
-  height: 14px; z-index: 1;
-  background: linear-gradient(var(--link), var(--link)) top center / 40% 3px no-repeat;
-  filter: drop-shadow(0 0 4px var(--link)) drop-shadow(0 1px 8px color-mix(in srgb, var(--link) 60%, transparent));
-}
-.nav-links.spot-on::before, .nav-links.spot-on::after { opacity: 1; }
-.nav-links li { position: relative; z-index: 2; }
-.nav-links a { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 14px; border-radius: 980px; color: var(--muted); font-size: 13px; letter-spacing: -0.005em; transition: color 200ms ease; }
+.nav-wave.on { opacity: 1; }
+.nav-wave .w-line { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; }.nav-links li { position: relative; z-index: 2; }
+.nav-links a { display: inline-flex; align-items: center; justify-content: center; min-width: 52px; min-height: 44px; padding-inline: 14px; border-radius: 980px; color: var(--muted); font-size: 13px; letter-spacing: -0.005em; transition: color 200ms ease; }
 .nav-links a:hover { color: var(--text); text-decoration: none; }
-.nav-links a[aria-current] { color: var(--text); font-weight: 600; }
+.nav-links a[aria-current] { color: var(--text); }
+.nav-ico { width: 20px; height: 20px; flex: none; }
+.nav-links a[aria-current] .nav-ico { stroke-width: 2.1; }
 .theme-toggle {
   display: none; width: 44px; height: 44px; margin-right: -10px; border: 0; border-radius: 50%;
   background: transparent; color: var(--muted); cursor: pointer; align-items: center; justify-content: center;
@@ -358,11 +351,11 @@ button.btn-ghost { border: 1px solid var(--link); background: transparent; }
     <a class="brand" href="#haut">Omar Berrezoug</a>
     <nav aria-label="Navigation principale">
       <ul class="nav-links">
-        <li><a href="#profil">Profil</a></li>
-        <li><a href="#parcours">Parcours</a></li>
-        <li><a href="#competences">Compétences</a></li>
-        <li><a href="#formation">Formation</a></li>
-        <li><a href="#contact">Contact</a></li>
+        <li><a href="#profil" title="Profil"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c.8-3.6 3.6-5.6 7-5.6s6.2 2 7 5.6"/></svg><span class="sr-only">Profil</span></a></li>
+        <li><a href="#parcours" title="Parcours"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="7.5" width="17" height="12" rx="2.5"/><path d="M9 7.5V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1.5M3.5 13h17"/></svg><span class="sr-only">Parcours</span></a></li>
+        <li><a href="#competences" title="Compétences"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m8.5 8-4 4 4 4M15.5 8l4 4-4 4M13.5 5.5l-3 13"/></svg><span class="sr-only">Compétences</span></a></li>
+        <li><a href="#formation" title="Formation"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.5 9.5 12 5l9.5 4.5L12 14z"/><path d="M6.5 11.5V16c1.4 1.5 3.3 2.3 5.5 2.3s4.1-.8 5.5-2.3v-4.5M21.5 9.5v5"/></svg><span class="sr-only">Formation</span></a></li>
+        <li><a href="#contact" title="Contact"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="m3.8 7 8.2 6 8.2-6"/></svg><span class="sr-only">Contact</span></a></li>
       </ul>
     </nav>
     <button class="icon-btn share-open" type="button" aria-haspopup="dialog" aria-controls="partage" aria-label="Partager ce portfolio">
@@ -739,14 +732,56 @@ button.btn-ghost { border: 1px solid var(--link); background: transparent; }
     var links = Array.prototype.slice.call(list.querySelectorAll('a[href^="#"]'));
     var sections = links.map(function (a) { return document.getElementById(a.getAttribute("href").slice(1)); });
     var current = null;
-    function place(a) {
-      if (!a) { list.classList.remove("spot-on"); return; }
-      var lr = list.getBoundingClientRect(), r = a.getBoundingClientRect();
-      list.style.setProperty("--spot-x", (r.left - lr.left) + "px");
-      list.style.setProperty("--spot-w", r.width + "px");
-      list.classList.add("spot-on");
+    var NS = "http://www.w3.org/2000/svg";
+    var svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("class", "nav-wave"); svg.setAttribute("aria-hidden", "true"); svg.setAttribute("focusable", "false");
+    svg.innerHTML = '<defs><linearGradient id="wave-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="currentColor" stop-opacity="0.16"/><stop offset="1" stop-color="currentColor" stop-opacity="0.02"/></linearGradient></defs><path class="w-fill" fill="url(#wave-fill)"/><path class="w-line"/>';
+    list.parentNode.appendChild(svg);
+    var pLine = svg.querySelector(".w-line"), pFill = svg.querySelector(".w-fill");
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var W = 0, H = 0, st = null, raf = 0;
+    function textBox(a) {
+      var b = (a.querySelector(".nav-ico") || a).getBoundingClientRect(), lr = list.getBoundingClientRect();
+      return { l: b.left - lr.left, r: b.right - lr.left };
     }
-    function setActive(a) {
+    function target(a) {
+      var i = links.indexOf(a), t = textBox(a);
+      var prev = i > 0 ? textBox(links[i - 1]).r : 0, next = i < links.length - 1 ? textBox(links[i + 1]).l : W;
+      var gap = Math.min(t.l - prev, next - t.r);
+      var s = Math.max(8, Math.min(28, gap / 2 + 4));
+      return { l: t.l - 6, r: t.r + 6, s: s, k: 1 };
+    }
+    function draw(g) {
+      var base = H - 1.5, top = base - g.k * (base - 4), L = g.l, R = g.r, s = g.s;
+      var d = "M-4," + base + " L" + (L - s) + "," + base +
+        " C" + (L - s * 0.45) + "," + base + " " + (L - s * 0.62) + "," + top + " " + L + "," + top +
+        " L" + R + "," + top +
+        " C" + (R + s * 0.62) + "," + top + " " + (R + s * 0.45) + "," + base + " " + (R + s) + "," + base +
+        " L" + (W + 4) + "," + base;
+      pLine.setAttribute("d", d);
+      pFill.setAttribute("d", d + " L" + (W + 4) + "," + (H + 4) + " L-4," + (H + 4) + " Z");
+    }
+    function size() {
+      W = list.offsetWidth; H = list.offsetHeight;
+      svg.style.left = list.offsetLeft + "px"; svg.style.top = list.offsetTop + "px";
+      svg.setAttribute("width", W); svg.setAttribute("height", H); svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+    }
+    function place(a, instant) {
+      cancelAnimationFrame(raf);
+      if (!a) { svg.classList.remove("on"); return; }
+      size();
+      var to = target(a);
+      svg.classList.add("on");
+      if (!st || instant || reduce) { st = to; if (!svg.dataset.shown) { st = { l: to.l, r: to.r, s: to.s, k: instant || reduce ? 1 : 0 }; } }
+      svg.dataset.shown = "1";
+      var from = { l: st.l, r: st.r, s: st.s, k: st.k }, t0 = performance.now(), dur = reduce || instant ? 0 : 460;
+      (function step(now) {
+        var p = dur ? Math.min(1, (now - t0) / dur) : 1, e = 1 - Math.pow(1 - p, 4);
+        st = { l: from.l + (to.l - from.l) * e, r: from.r + (to.r - from.r) * e, s: from.s + (to.s - from.s) * e, k: from.k + (to.k - from.k) * e };
+        draw(st);
+        if (p < 1) raf = requestAnimationFrame(step);
+      })(t0);
+    }    function setActive(a) {
       if (a === current) return;
       current = a;
       links.forEach(function (l) { if (l === a) l.setAttribute("aria-current", "location"); else l.removeAttribute("aria-current"); });
@@ -762,8 +797,8 @@ button.btn-ghost { border: 1px solid var(--link); background: transparent; }
     }, { rootMargin: "-35% 0px -60% 0px" });
     sections.forEach(function (s) { if (s) io.observe(s); });
     links.forEach(function (a) { a.addEventListener("click", function () { setActive(a); }); });
-    window.addEventListener("resize", function () { place(current); });
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { place(current); });
+    window.addEventListener("resize", function () { place(current, true); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { place(current, true); });
   })();
 </script>
 </body>
